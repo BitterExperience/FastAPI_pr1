@@ -11,7 +11,7 @@ from app.schemas import CreateBook, BookResponse
 from app.security.dependencies import get_current_active_user
 from app.models.user import UserModel
 from app.core.redis import get_redis
-from app.core.config_db import setting
+from app.core.config import setting
 from app.services.cache import get_or_set, invalidate_all_books, invalidate_book
 
 router = APIRouter(tags=["Books"])

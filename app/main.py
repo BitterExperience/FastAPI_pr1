@@ -8,7 +8,7 @@ from app.db.session import engine
 from app.core.cors import origins
 from app.api import api_router
 from app.middleware.logging import log_requests
-from app.core.config_db import setting
+from app.core.config import setting
 
 
 @asynccontextmanager

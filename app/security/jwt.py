@@ -3,7 +3,7 @@ from datetime import datetime, timezone, timedelta
 import jwt
 from jwt.exceptions import InvalidTokenError
 
-from app.core.config_db import setting
+from app.core.config import setting
 
 
 def create_access_token(data: dict) -> str:
