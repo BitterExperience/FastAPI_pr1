@@ -18,4 +18,7 @@ celery_app.conf.update(
     # task_reject_on_worker_lost=True,
 )
 
-import app.task  # noqa: E402 — после celery_app, иначе циклический импорт
+
+
+
+import app.services.tasks  # noqa

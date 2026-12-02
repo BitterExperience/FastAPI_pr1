@@ -15,10 +15,10 @@ class Setting(BaseSettings):
     DATABASE_URL: str = f"sqlite+aiosqlite:///{BASE_PATH}/books.db"
     CELERY_BROKER_URL: str = "amqp://guest:guest@localhost:5672//"
     CELERY_RESULT_BACKEND: str = "redis://localhost:6379/1"
-    SMTP_USER: str = "test@test.ru"
-    SMTP_PASS: str = "XXX"
-    SMTP_HOST: str = "smtp.gmail.com"
-    SMTP_PORT: int = 465
+    SMTP_USER: str = ''
+    SMTP_PASS: str = ''
+    SMTP_HOST: str = "localhost"
+    SMTP_PORT: int = 1025
     # @property
     # def db_url(self) -> str:
     #     return self.DATABASE_URL

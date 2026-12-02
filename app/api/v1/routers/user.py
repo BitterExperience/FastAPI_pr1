@@ -6,11 +6,11 @@ from typing import Annotated
 from app.db.session import get_db
 from app.models.user import UserModel
 from app.schemas.user import UserCreate, UserResponse, Token
-from app.crud.user import create_user_db, read_user_by_username_db, delete_user_db, read_user_by_id_db
-from app.security.dependencies import get_current_active_user, get_current_admin
+from app.crud.user import create_user_db, read_user_by_username_db, delete_user_db
+from app.security.dependencies import get_current_active_user
 from app.security.password import verify_password
 from app.security.jwt import create_access_token
-from app.task import send_email_task
+from app.services.tasks import send_email_task
 
 
 router = APIRouter(tags=["Users"])
