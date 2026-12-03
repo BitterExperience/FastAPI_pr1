@@ -3,12 +3,15 @@ import uvicorn
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from redis.asyncio import Redis
+from sqladmin import Admin
 
-from app.db.session import engine
+from app.db.session import session, engine
 from app.core.cors import origins
 from app.api import api_router
 from app.middleware.logging import log_requests
 from app.core.config import setting
+from app.adminpanel.admin import UserPanel
+from app.adminpanel.admin_auth import AdminAuth
 
 
 @asynccontextmanager
@@ -31,6 +34,10 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.middleware("http")(log_requests)
+
+authentication_backend = AdminAuth(secret_key=setting.SECRET_KEY)
+admin = Admin(app=app, session_maker=session, authentication_backend=authentication_backend)
+admin.add_model_view(UserPanel)
 
 if __name__ == "__main__":
     uvicorn.run("main:app", reload=True)
