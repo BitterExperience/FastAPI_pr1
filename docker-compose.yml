@@ -62,7 +62,7 @@ services:
 
   maildev:
     image: maildev/maildev
-    user: "1000:1000"
+    user: "root"
     ports:
       - "1080:1080"
       - "1025:1025"

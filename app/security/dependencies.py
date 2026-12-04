@@ -7,7 +7,7 @@ from app.db.session import get_db
 from app.models.user import UserModel
 from app.security.jwt import decode_access_token
 
-oauth2_schema = OAuth2PasswordBearer(tokenUrl="/users/login")
+oauth2_schema = OAuth2PasswordBearer(tokenUrl="/api/v1/users/login")
 
 
 async def get_current_user(token: Annotated[str, Depends(oauth2_schema)],
