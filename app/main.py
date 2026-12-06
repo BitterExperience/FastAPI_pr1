@@ -4,6 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from redis.asyncio import Redis
 from sqladmin import Admin
+from prometheus_fastapi_instrumentator import Instrumentator
 
 from app.db.session import session, engine
 from app.core.cors import origins
@@ -38,6 +39,8 @@ app.middleware("http")(log_requests)
 authentication_backend = AdminAuth(secret_key=setting.SECRET_KEY)
 admin = Admin(app=app, session_maker=session, authentication_backend=authentication_backend)
 admin.add_model_view(UserPanel)
+
+Instrumentator().instrument(app).expose(app)
 
 if __name__ == "__main__":
     uvicorn.run("main:app", reload=True)
